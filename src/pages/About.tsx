@@ -26,21 +26,20 @@ export function About({
             I&apos;m Victory Nwankwo
           </h3>
           <p className="mb-6 font-label-caps text-label-caps text-primary-container">
-            Backend Developer | Node.js &amp; TypeScript Specialist
+            Full-Stack Web Developer | Backend-Focused
           </p>
           <div className="space-y-4 font-body-md text-body-md leading-relaxed text-on-surface-variant">
             <p>
-              I am a passionate and results-driven Backend Developer with years
-              of experience building and deploying complex web applications. My
-              expertise lies in the Node.js ecosystem, including API design,
-              database management, and performance optimization.
+              I am a passionate and results-driven full-stack web developer
+              with a strong backend focus. My expertise lies in the Node.js
+              ecosystem, including API design, database management, and
+              performance optimization.
             </p>
             <p>
-              I thrive on building reliable, scalable server-side architectures
-              and collaborating across the full stack. I am committed to writing
-              clean, maintainable code and ensuring seamless integration between
-              frontend and backend systems to deliver exceptional user
-              experiences.
+              I build reliable, scalable server-side architectures and
+              user-friendly React interfaces. I am committed to clean,
+              maintainable code and seamless integration between frontend and
+              backend systems that deliver exceptional user experiences.
             </p>
           </div>
           <button

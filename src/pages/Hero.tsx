@@ -1,5 +1,5 @@
 import { Code2, Link as LinkIcon } from "lucide-react";
-import type { RefObject } from "react";
+import type { CSSProperties, RefObject } from "react";
 import portrait from "../assets/WhatsApp Image 2026-09-02 at 11.33.20 AM.jpeg";
 
 export function Hero({
@@ -21,33 +21,32 @@ export function Hero({
         </p>
         <h1 className="mb-4 font-headline-xl text-headline-xl leading-tight text-white md:text-[56px] lg:text-[80px]">
           <span
-            className="block opacity-0 motion-safe:animate-fade-up motion-reduce:opacity-100"
-            style={{ animationDelay: "150ms" }}
+            className="hero-line-reveal"
+            style={{ "--hero-reveal-delay": "150ms" } as CSSProperties}
           >
-            Victory
+            <span className="hero-line-reveal-content">Victory</span>
           </span>
           <span
-            className="block opacity-0 motion-safe:animate-fade-up motion-reduce:opacity-100"
-            style={{ animationDelay: "250ms" }}
+            className="hero-line-reveal"
+            style={{ "--hero-reveal-delay": "270ms" } as CSSProperties}
           >
-            Nwankwo
+            <span className="hero-line-reveal-content">Nwankwo</span>
           </span>
         </h1>
         <h2
           className="mb-6 opacity-0 font-headline-lg text-headline-lg text-text-muted motion-safe:animate-fade-up motion-reduce:opacity-100"
           style={{ animationDelay: "350ms" }}
         >
-          Backend Developer
+          Full-Stack Web Developer
         </h2>
         <p
           className="max-w-xl opacity-0 font-body-lg text-body-lg text-on-surface-variant motion-safe:animate-fade-up motion-reduce:opacity-100"
           style={{ animationDelay: "450ms" }}
         >
-          I am Victory Nwankwo, a backend developer specializing in Node.js and
-          TypeScript. I have experience building reliable APIs, scalable
-          applications, and working with databases. I also build interfaces with
-          React and enjoy understanding how the frontend and backend work
-          together.
+          I am Victory Nwankwo, a full-stack web developer with a backend
+          focus, specializing in Node.js and TypeScript. I build reliable APIs,
+          scalable applications, and database-driven systems, while using React
+          to create interfaces that connect seamlessly with the backend.
         </p>
         <div
           className="mt-4 flex justify-center gap-4 opacity-0 motion-safe:animate-fade-up motion-reduce:opacity-100 lg:justify-start"

@@ -74,10 +74,36 @@ body {
   transform: translateY(0);
 }
 
+.hero-line-reveal {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-line-reveal-content {
+  display: block;
+  opacity: 0;
+  transform: translateY(110%) skewY(5deg);
+  animation: hero-line-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--hero-reveal-delay, 0ms);
+}
+
+@keyframes hero-line-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0) skewY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .hero-line-reveal-content {
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 }
