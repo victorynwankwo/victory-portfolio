@@ -1,38 +1,38 @@
-import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
+  y?: number;
 };
 
-export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
-  const elementRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+export function Reveal({
+  children,
+  className = "",
+  delay = 0,
+  y = 24,
+}: RevealProps) {
+  const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const element = elementRef.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsVisible(entry.isIntersecting),
-      { threshold: 0.12 },
-    );
-    observer.observe(element);
-
-    return () => observer.disconnect();
-  }, []);
-
-  const style = { "--reveal-delay": `${delay}ms` } as CSSProperties;
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
-    <div
-      className={`reveal ${isVisible ? "reveal-visible" : ""} ${className}`}
-      ref={elementRef}
-      style={style}
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{
+        duration: 0.65,
+        delay: delay / 1000,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
