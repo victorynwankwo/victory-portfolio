@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import {
   motion,
@@ -11,6 +11,7 @@ type ParallaxLayerProps = {
   children: ReactNode;
   className?: string;
   offset?: number;
+  allowMobile?: boolean;
 };
 
 const supportsViewTimeline =
@@ -21,7 +22,7 @@ const supportsViewTimeline =
 function FallbackParallax({
   children,
   className = "",
-  offset = 28,
+  offset = 24,
 }: ParallaxLayerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -42,12 +43,26 @@ function FallbackParallax({
 export function ParallaxLayer({
   children,
   className = "",
-  offset = 28,
+  offset = 24,
+  allowMobile = false,
 }: ParallaxLayerProps) {
   const prefersReducedMotion = useReducedMotion();
   const [useNativeCss] = useState(supportsViewTimeline);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(min-width: 768px)").matches
+      : true,
+  );
 
-  if (prefersReducedMotion) {
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  if (prefersReducedMotion || (!allowMobile && !isDesktop)) {
     return <div className={className}>{children}</div>;
   }
 
@@ -58,7 +73,10 @@ export function ParallaxLayer({
     } as CSSProperties;
 
     return (
-      <div className={`parallax-layer ${className}`} style={style}>
+      <div
+        className={`${allowMobile ? "parallax-layer-all" : "parallax-layer"} ${className}`}
+        style={style}
+      >
         {children}
       </div>
     );

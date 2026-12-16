@@ -3,28 +3,36 @@ export type ContactFieldName = "name" | "email" | "message";
 export type ContactValues = Record<ContactFieldName, string>;
 export type ContactErrors = Partial<Record<ContactFieldName, string>>;
 
+export const CONTACT_LIMITS = {
+  nameMax: 100,
+  emailMax: 254,
+  messageMax: 2000,
+} as const;
+
 export function validateContactField(
   field: ContactFieldName,
   value: string,
 ): string {
   const trimmed = value.trim();
   if (field === "name") {
-    return trimmed.length < 2 ? "Please enter your name." : "";
+    if (trimmed.length < 2) return "Please enter your name.";
+    if (trimmed.length > CONTACT_LIMITS.nameMax) {
+      return `Name must be ${CONTACT_LIMITS.nameMax} characters or less.`;
+    }
+    return "";
   }
   if (field === "email") {
-    return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)
-      ? "Please enter a valid email address."
-      : "";
+    if (
+      trimmed.length > CONTACT_LIMITS.emailMax ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)
+    ) {
+      return "Please enter a valid email address.";
+    }
+    return "";
   }
-  return trimmed.length < 10 ? "Please add at least 10 characters." : "";
-}
-
-export function buildGmailComposeUrl(to: string, values: ContactValues): string {
-  const subject = encodeURIComponent(
-    `Portfolio enquiry from ${values.name.trim()}`,
-  );
-  const body = encodeURIComponent(
-    `Name: ${values.name.trim()}\nEmail: ${values.email.trim()}\n\n${values.message.trim()}`,
-  );
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
+  if (trimmed.length < 10) return "Please add at least 10 characters.";
+  if (trimmed.length > CONTACT_LIMITS.messageMax) {
+    return `Message must be ${CONTACT_LIMITS.messageMax} characters or less.`;
+  }
+  return "";
 }

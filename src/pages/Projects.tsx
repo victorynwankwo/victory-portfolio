@@ -23,7 +23,7 @@ export function Projects() {
       : projects.filter((project) => project.category === selectedCategory);
 
   return (
-    <section id="work" className="scroll-mt-24 py-section-gap">
+    <section id="work" className="scroll-mt-28 py-section-gap">
       <SectionHeading title="My Projects" />
 
       <FilterTabs
@@ -36,7 +36,7 @@ export function Projects() {
 
       <motion.div
         layout
-        className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6"
+        className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
       >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, index) => (
@@ -44,7 +44,6 @@ export function Projects() {
               key={project.title}
               project={project}
               index={index}
-              isHeroSpan={selectedCategory === "All" && index < 2}
               onInspect={setActiveProject}
             />
           ))}

@@ -69,6 +69,7 @@ export function BentoSpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={handleMouseLeave}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
       style={{
         rotateX: canTilt ? rotateX : 0,
         rotateY: canTilt ? rotateY : 0,

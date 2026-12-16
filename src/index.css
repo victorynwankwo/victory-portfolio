@@ -182,11 +182,20 @@ dialog.project-modal[open]:where(:not([data-closing]))::backdrop {
 
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
   @media (prefers-reduced-motion: no-preference) {
-    .parallax-layer {
+    .parallax-layer-all {
       animation: parallax-shift linear both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
       will-change: transform;
+    }
+
+    @media (min-width: 768px) {
+      .parallax-layer {
+        animation: parallax-shift linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+        will-change: transform;
+      }
     }
 
     .bg-parallax-layer {
